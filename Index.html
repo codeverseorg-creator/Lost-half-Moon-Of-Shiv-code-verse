@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOST HALF MOON OF SHIV | Official AAA Website — Code Verse Studios</title>
+
+  <!-- Google Fonts: Cinzel (AAA Display), Syne (Editorial Titles), Inter (Clean UI), JetBrains Mono (Countdown/Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060608',
+            charcoal: '#111115',
+            charcoalLight: '#18181E',
+            ivory: '#F5F2EB',
+            ash: '#9A9892',
+            gold: '#E2A43B',
+            goldLight: '#F3C978',
+            silver: '#B8C6DB',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js for Redesigned 3D Half Moon of Shiv Artifact Inspector -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #060608;
+      color: #F5F2EB;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Refined Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #060608; }
+    ::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E2A43B; }
+
+    /* Rockstar Editorial Hairline & Surface System */
+    .editorial-card {
+      background: #111115;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .editorial-card:hover {
+      border-color: rgba(226, 164, 59, 0.45);
+      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5F2EB 0%, #F3C978 45%, #E2A43B 85%, #A66E1A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navbar Scrolled State */
+    .nav-scrolled {
+      background: rgba(6, 6, 8, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Chapter Card Hover Image Zoom */
+    .chapter-art {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chapter-card:hover .chapter-art {
+      transform: scale(1.06);
+    }
+
+    /* 3D Inspector Canvas */
+    #artifact-3d-mount canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: grab;
+    }
+    #artifact-3d-mount canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Breathing Lunar Aura Animation for Official Emblem */
+    @keyframes moonAuraBreath {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(226, 164, 59, 0.45)); transform: translateY(0px); }
+      50% { filter: drop-shadow(0 0 26px rgba(243, 201, 120, 0.75)); transform: translateY(-2px); }
+    }
+    .moon-emblem-aura {
+      animation: moonAuraBreath 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- ==================== STICKY MINIMALIST ROCKSTAR-STYLE NAVBAR ==================== -->
+  <header id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Official Hand-Holding-Crescent-Moon Brand Emblem + Title -->
+        <a href="#overview" class="flex items-center gap-3.5 group">
+          <svg class="w-11 h-11 shrink-0 rounded-full border border-gold/35 shadow-[0_0_18px_rgba(226,164,59,0.28)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" aria-label="Lost Half Moon of Shiv Official Emblem">
+            <defs>
+              <radialGradient id="navBgGrad" cx="50%" cy="42%" r="60%">
+                <stop offset="0%" stop-color="#282016"/>
+                <stop offset="55%" stop-color="#131214"/>
+                <stop offset="100%" stop-color="#070709"/>
+              </radialGradient>
+              <radialGradient id="navAura" cx="50%" cy="42%" r="36%">
+                <stop offset="0%" stop-color="#F5B942" stop-opacity="0.7"/>
+                <stop offset="65%" stop-color="#B87314" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="navHandGrad" x1="28" y1="118" x2="78" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#766E68"/>
+                <stop offset="45%" stop-color="#B9B0A6"/>
+                <stop offset="100%" stop-color="#E7DFD5"/>
+              </linearGradient>
+              <filter id="navMoonGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <circle cx="60" cy="60" r="60" fill="url(#navBgGrad)"/>
+            <!-- Cosmic Dust Stars (Upper Right) -->
+            <circle cx="92" cy="18" r="1.1" fill="#F5F2EB" opacity="0.8"/>
+            <circle cx="101" cy="26" r="0.8" fill="#F3C978" opacity="0.7"/>
+            <circle cx="85" cy="24" r="0.7" fill="#F5F2EB" opacity="0.5"/>
+            <circle cx="96" cy="34" r="0.9" fill="#F5F2EB" opacity="0.6"/>
+            <!-- Golden-Amber Corona Aura -->
+            <circle cx="60" cy="48" r="34" fill="url(#navAura)"/>
+            <!-- Glowing Bright White Upward-Curving Crescent Moon -->
+            <path d="M38 24 C27 36, 29 58, 45 67 C61 76, 82 70, 89 53 C94 41, 89 27, 79 20 C87 30, 87 46, 77 56 C67 66, 51 66, 42 56 C33 46, 33 33, 38 24 Z" fill="#FFFFFF" filter="url(#navMoonGlow)"/>
+            <!-- Slender Ethereal Hand Reaching Upward -->
+            <path d="M29 120 L38 92 C39 85, 40 74, 42 63 C43 59, 46 59, 46 64 L46 73 C49 75, 53 75, 55 72 L57 62 C58 58, 62 59, 61 63 L60 72 L65 60 C66 57, 70 58, 69 62 L66 73 L74 62 C76 59, 80 61, 78 65 L69 78 L81 67 C83 65, 86 68, 83 71 L66 88 C60 94, 53 96, 49 101 L43 120 Z" fill="url(#navHandGrad)"/>
+            <!-- Triple-Wrapped Dark Rudraksha Wrist Bracelets -->
+            <path d="M35 94 Q44 98 52 96" stroke="#3B2514" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M34 98.5 Q43 102.5 51 100.5" stroke="#4F311B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M33 103 Q42 107 50 105" stroke="#2D1B0E" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="leading-none">
+            <div class="font-cinzel font-bold text-sm sm:text-base tracking-[0.14em] text-ivory">LOST HALF MOON</div>
+            <div class="font-mono text-[9px] tracking-[0.28em] text-gold uppercase mt-1">OF SHIV • CODE VERSE</div>
+          </div>
+        </a>
+
+        <!-- Desktop Uppercase Editorial Nav -->
+        <nav class="hidden lg:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] text-ash uppercase">
+          <a href="#overview" class="hover:text-ivory transition-colors">Overview</a>
+          <a href="#world" class="hover:text-ivory transition-colors">World</a>
+          <a href="#relic" class="hover:text-ivory transition-colors">Relic</a>
+          <a href="#characters" class="hover:text-ivory transition-colors">Characters</a>
+          <a href="#editions" class="hover:text-ivory transition-colors">Editions</a>
+          <a href="#studio" class="hover:text-ivory transition-colors">Studio</a>
+        </nav>
+
+        <!-- Right CTA -->
+        <div class="flex items-center gap-3">
+          <a href="#editions"
+            class="px-5 py-2.5 bg-ivory text-obsidian hover:bg-gold transition-colors font-mono text-[11px] font-bold tracking-[0.18em] uppercase rounded-sm">
+            PRE-ORDER
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation"
+            class="lg:hidden p-2.5 border border-white/15 text-ivory rounded-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 space-y-3 font-mono text-xs tracking-[0.2em] uppercase">
+      <a href="#overview" class="mobile-link block py-2 text-ash hover:text-ivory">Overview</a>
+      <a href="#world" class="mobile-link block py-2 text-ash hover:text-ivory">World</a>
+      <a href="#relic" class="mobile-link block py-2 text-ash hover:text-ivory">Relic</a>
+      <a href="#characters" class="mobile-link block py-2 text-ash hover:text-ivory">Characters</a>
+      <a href="#editions" class="mobile-link block py-2 text-ash hover:text-ivory">Editions</a>
+      <a href="#studio" class="mobile-link block py-2 text-ash hover:text-ivory">Studio</a>
+    </div>
+  </header>
+
+  <!-- ==================== 100VH FULL-BLEED ROCKSTAR-STYLE HERO ==================== -->
+  <section id="overview" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Atmospheric Eclipse & Himalayan Nightscape Canvas -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Subtle Editorial Vignette Overlays -->
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-obsidian/65 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/35 to-transparent pointer-events-none"></div>
+
+    <!-- Hero Content (Clean Editorial Left-Aligned AAA Lockup) -->
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-3xl">
+        <!-- Eyebrow & Official Uploaded Artwork Emblem -->
+        <div class="flex items-center gap-5 mb-7">
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full border border-gold/45 moon-emblem-aura" viewBox="0 0 160 160" fill="none" aria-label="Lost Half Moon of Shiv Official Artwork Emblem">
+            <defs>
+              <radialGradient id="heroBgGrad" cx="50%" cy="42%" r="62%">
+                <stop offset="0%" stop-color="#302415"/>
+                <stop offset="52%" stop-color="#141315"/>
+                <stop offset="100%" stop-color="#060608"/>
+              </radialGradient>
+              <radialGradient id="heroMoonAura" cx="50%" cy="42%" r="38%">
+                <stop offset="0%" stop-color="#F7C254" stop-opacity="0.78"/>
+                <stop offset="55%" stop-color="#C97D16" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#060608" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="heroHandGrad" x1="36" y1="158" x2="108" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6B645E"/>
+                <stop offset="40%" stop-color="#AFA59B"/>
+                <stop offset="80%" stop-color="#DFD7CD"/>
+                <stop offset="100%" stop-color="#F5F0EA"/>
+              </linearGradient>
+              <linearGradient id="heroHandShadow" x1="50" y1="115" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3C3632" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#3C3632" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="heroGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Smoky Charcoal-Black Circular Backdrop -->
+            <circle cx="80" cy="80" r="80" fill="url(#heroBgGrad)"/>
+            <!-- Twinkling Cosmic Dust / Stars in Upper Right -->
+            <g fill="#F5F2EB">
+              <circle cx="118" cy="20" r="1.4" opacity="0.85"/>
+              <circle cx="132" cy="28" r="1.0" opacity="0.7"/>
+              <circle cx="124" cy="36" r="0.8" opacity="0.55"/>
+              <circle cx="140" cy="39" r="1.2" opacity="0.75"/>
+              <circle cx="112" cy="29" r="0.7" opacity="0.5"/>
+              <circle cx="136" cy="18" r="0.9" opacity="0.65"/>
+              <circle cx="128" cy="48" r="0.7" opacity="0.45"/>
+            </g>
+            <!-- Warm Golden-Amber Corona Halo -->
+            <circle cx="80" cy="62" r="46" fill="url(#heroMoonAura)"/>
+            <!-- Radiant Bright White Upward-Curving Crescent Moon (Horns Pointing Up) -->
+            <path d="M51 30 C35 47, 38 77, 60 90 C82 103, 111 94, 120 71 C126 54, 120 35, 105 25 C116 39, 116 61, 103 75 C89 89, 67 89, 55 75 C43 61, 44 43, 51 30 Z" fill="#FFFFFF" filter="url(#heroGlowFilter)"/>
+            <!-- Ethereal Slender Hand Reaching Upward from Lower-Left -->
+            <path d="M38 160 L50 123 C51 113, 53 98, 56 84 C57 79, 62 79, 62 85 L61 98 C66 101, 71 100, 73 96 L76 82 C77 77, 83 78, 82 84 L80 96 L87 80 C89 75, 94 77, 92 83 L88 97 L99 83 C102 79, 107 82, 104 87 L92 104 L108 90 C111 87, 115 91, 111 95 L88 118 C80 126, 71 128, 65 135 L57 160 Z" fill="url(#heroHandGrad)"/>
+            <!-- Subtle Palm Depth Shadow -->
+            <path d="M56 122 C65 118, 76 113, 86 104 C82 117, 73 125, 64 132 Z" fill="url(#heroHandShadow)"/>
+            <!-- Triple-Wrapped Dark Rudraksha / Beaded Wrist Bracelets -->
+            <g stroke-linecap="round">
+              <path d="M46 125 Q58 131 69 128" stroke="#3A2312" stroke-width="4.2"/>
+              <path d="M46 125 Q58 131 69 128" stroke="#6E4424" stroke-width="1.6" stroke-dasharray="1.5 3.5"/>
+              <path d="M44.5 131 Q57 137 68 134" stroke="#4D2E18" stroke-width="4"/>
+              <path d="M44.5 131 Q57 137 68 134" stroke="#7A4C28" stroke-width="1.5" stroke-dasharray="1.5 3.5"/>
+              <path d="M43 137 Q55.5 143 66.5 140" stroke="#2C190C" stroke-width="4"/>
+              <path d="M43 137 Q55.5 143 66.5 140" stroke="#633D1F" stroke-width="1.4" stroke-dasharray="1.5 3.5"/>
+            </g>
+          </svg>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 border border-gold/40 bg-gold/10 font-mono text-[10px] sm:text-[11px] tracking-[0.26em] text-gold uppercase">
+              CODE VERSE STUDIOS PRESENTS
+            </div>
+            <div class="font-mono text-[11px] tracking-[0.22em] text-ash uppercase mt-2">
+              AAA ACTION-ADVENTURE • BUILT FOR TEENS (13+)
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Title Lockup -->
+        <h1 class="font-cinzel font-black text-4xl sm:text-6xl lg:text-7xl tracking-[0.06em] leading-[1.05] gold-gradient-text mb-4">
+          LOST HALF MOON<br />OF SHIV
+        </h1>
+
+        <!-- Tagline -->
+        <p class="font-syne text-lg sm:text-2xl text-ivory/90 tracking-wide mb-3">
+          The Legend That Was Never Found.
+        </p>
+        <p class="text-sm sm:text-base text-ash max-w-xl leading-relaxed mb-9">
+          Journey across India's most enigmatic sanctuaries—from the tide-swept ruins of Somnath to the frozen summit of Mount Kailash—in a mythic teen-rated action-adventure.
+        </p>
+
+        <!-- LIVE COUNTDOWN TO FEBRUARY 14, 2027 -->
+        <div class="inline-block w-full max-w-xl bg-charcoal/85 backdrop-blur-md border border-white/10 p-5 sm:p-6 mb-9">
+          <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/[0.08]">
+            <span class="font-mono text-[11px] tracking-[0.22em] text-gold uppercase font-semibold">
+              RELEASING FEBRUARY 14, 2027
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.18em] text-silver uppercase">
+              WORLDWIDE LAUNCH
+            </span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-3 sm:gap-5 text-center">
+            <div>
+              <div id="cd-days" class="font-mono font-bold text-2xl sm:text-4xl text-ivory tabular-nums">000</div>
+              <div class="font-mono text-[10px] tracking-[0.22em] text-ash uppercase mt-1">Days</div>
+            </div>
+            <div class="border-l border-white/[0.08]">
+              <div id="cd-hours" class="font-mono font-bold text-2xl sm:text-4xl text-ivory tabular-nums">00</div>
+              <div class="font-mono text-[10px] tracking-[0.22em] text-ash uppercase mt-1">Hours</div>
+            </div>
+            <div class="border-l border-white/[0.08]">
+              <div id="cd-mins" class="font-mono font-bold text-2xl sm:text-4xl text-ivory tabular-nums">00</div>
+              <div class="font-mono text-[10px] tracking-[0.22em] text-ash uppercase mt-1">Minutes</div>
+            </div>
+            <div class="border-l border-white/[0.08]">
+              <div id="cd-secs" class="font-mono font-bold text-2xl sm:text-4xl text-gold tabular-nums">00</div>
+              <div class="font-mono text-[10px] tracking-[0.22em] text-ash uppercase mt-1">Seconds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#editions"
+            class="px-8 py-4 bg-gold text-obsidian hover:bg-goldLight transition-colors font-mono text-xs font-bold tracking-[0.2em] uppercase">
+            PRE-ORDER NOW
+          </a>
+          <button id="open-trailer-btn" type="button"
+            class="px-8 py-4 border border-white/25 bg-obsidian/60 hover:border-ivory hover:bg-ivory/10 transition-all font-mono text-xs font-bold tracking-[0.2em] text-ivory uppercase flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            WATCH OFFICIAL TRAILER
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESRB-Style TEEN 13+ Badge in Bottom Right Corner of Hero -->
+    <div class="hidden sm:flex items-center gap-3.5 absolute bottom-8 right-8 z-10 bg-charcoal/90 backdrop-blur-md border border-white/10 p-3">
+      <div class="w-11 h-14 bg-ivory text-obsidian flex flex-col items-center justify-center leading-none shrink-0 border border-obsidian">
+        <span class="font-cinzel font-black text-2xl">T</span>
+        <span class="font-mono text-[8px] font-bold tracking-tighter">13+</span>
+      </div>
+      <div class="font-mono text-[10px] leading-relaxed tracking-wider text-ash uppercase pr-2">
+        <div class="text-ivory font-bold">TEEN 13+</div>
+        <div>BUILT FOR TEENS</div>
+        <div>ACTION / MYSTERY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE STUDIO — 10 DEVELOPERS (CODE VERSE STUDIOS) ==================== -->
+  <section id="studio" class="py-24 sm:py-32 border-t border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="font-mono text-[11px] tracking-[0.26em] text-gold uppercase mb-3">05 / Code Verse Studios</div>
+          <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">THE 10-DEVELOPER TEAM</h2>
+        </div>
+        <p class="text-sm sm:text-base text-ash max-w-md leading-relaxed">
+          Built by a focused 10-developer roster at Code Verse Studios dedicated to bringing Indian mythic heritage to AAA gaming.
+        </p>
+      </div>
+
+      <!-- 3 Named Developers + 4th Card (+7 Core Developers) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        <!-- 1. Ansh Kumar Rai -->
+        <div class="editorial-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 border border-gold/50 bg-obsidian flex items-center justify-center font-cinzel font-bold text-xl text-gold mb-6">AK</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">Ansh Kumar Rai</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-gold uppercase mt-1.5">Game Director & Lead Developer</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">Directing the creative vision, core narrative architecture, and AAA gameplay systems of Lost Half Moon of Shiv.</p>
+        </div>
+
+        <!-- 2. Abhinav Sharma -->
+        <div class="editorial-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 border border-silver/40 bg-obsidian flex items-center justify-center font-cinzel font-bold text-xl text-silver mb-6">AS</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">Abhinav Sharma</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-silver uppercase mt-1.5">Co-Lead & Systems Architect</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">Leading engine optimization, real-time lighting pipelines, and cross-platform performance engineering.</p>
+        </div>
+
+        <!-- 3. Harshit Shukla -->
+        <div class="editorial-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 border border-white/25 bg-obsidian flex items-center justify-center font-cinzel font-bold text-xl text-ivory mb-6">HS</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">Harshit Shukla</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-ivory/80 uppercase mt-1.5">Lead Designer & World Director</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">Crafting the six sacred chapters, astronomical puzzle mechanics, and environmental storytelling.</p>
+        </div>
+
+        <!-- 4. +7 Core Developers -->
+        <div class="editorial-card p-7 flex flex-col justify-between border-dashed border-white/20 bg-obsidian/60">
+          <div>
+            <div class="w-14 h-14 border border-white/15 bg-charcoal flex items-center justify-center font-mono font-bold text-xl text-gold mb-6">+7</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">+7 Core Developers</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase mt-1.5">Code Verse Studios Roster</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">7 specialized engineers, 3D environment artists, orchestral audio designers, and QA specialists completing our 10-developer studio.</p>
+        </div>
+      </div>
+
+      <!-- Official Code Verse Studios Connect Bar -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
+        <!-- Studio Website -->
+        <a href="https://anshkumarrai.github.io/code-verse/" target="_blank" rel="noopener noreferrer"
+          class="editorial-card p-5 flex items-center justify-between gap-4 group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 shrink-0 border border-gold/35 bg-obsidian flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">Official Studio Website</div>
+              <div class="text-sm text-ivory font-medium truncate mt-0.5">anshkumarrai.github.io/code-verse</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 shrink-0 text-ash group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <!-- Instagram Handle -->
+        <a href="https://www.instagram.com/ansh_kumarrai/" target="_blank" rel="noopener noreferrer"
+          class="editorial-card p-5 flex items-center justify-between gap-4 group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 shrink-0 border border-gold/35 bg-obsidian flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">Instagram</div>
+              <div class="text-sm text-ivory font-medium truncate mt-0.5">@ansh_kumarrai</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 shrink-0 text-ash group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <!-- Official Email + One-Click Copy -->
+        <div class="editorial-card p-5 flex items-center justify-between gap-3">
+          <a href="mailto:codeverse.org@gmail.com" class="flex items-center gap-3.5 min-w-0 group">
+            <div class="w-10 h-10 shrink-0 border border-gold/35 bg-obsidian flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">Official Email</div>
+              <div class="text-sm text-ivory font-medium truncate mt-0.5 group-hover:text-gold transition-colors">codeverse.org@gmail.com</div>
+            </div>
+          </a>
+          <button type="button" class="copy-email-btn shrink-0 px-3 py-1.5 border border-white/15 bg-obsidian hover:border-gold hover:text-gold text-ivory font-mono text-[10px] tracking-widest uppercase transition">
+            COPY
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHARACTER SPOTLIGHT (INTERACTIVE SWITCHER) ==================== -->
+  <section id="characters" class="py-24 sm:py-32 border-t border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="mb-12 reveal">
+        <div class="font-mono text-[11px] tracking-[0.26em] text-gold uppercase mb-3">03 / Key Figures</div>
+        <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">CHARACTER SPOTLIGHT</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <!-- Character Selector List -->
+        <div class="lg:col-span-4 space-y-3" id="char-tabs">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Character Detail Dossier -->
+        <div class="lg:col-span-8 editorial-card p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
+              <div>
+                <span id="char-role" class="font-mono text-[11px] tracking-[0.24em] text-gold uppercase">ARCHAEOLOGIST & EXPLORER</span>
+                <h3 id="char-name" class="font-cinzel font-bold text-3xl sm:text-4xl text-ivory mt-1">Arjun Mehra</h3>
+              </div>
+              <div id="char-monogram" class="w-16 h-16 border border-gold/40 bg-obsidian flex items-center justify-center font-cinzel font-bold text-2xl text-gold">
+                AM
+              </div>
+            </div>
+
+            <blockquote id="char-quote" class="font-cinzel italic text-base sm:text-lg text-silver/90 border-l-2 border-gold pl-4 mb-6">
+              "History doesn't stay buried—it waits for someone brave enough to read the stars."
+            </blockquote>
+
+            <p id="char-bio" class="text-sm sm:text-base text-ash leading-relaxed mb-8"></p>
+          </div>
+
+          <!-- Stats Bars -->
+          <div id="char-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t border-white/[0.08]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDITIONS & PRICING STOREFRONT (#editions / #download) ==================== -->
+  <section id="editions" class="py-24 sm:py-32 bg-charcoal/40 border-t border-white/[0.08] relative">
+    <div id="download" class="absolute -top-20"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-16 reveal">
+        <div class="font-mono text-[11px] tracking-[0.26em] text-gold uppercase mb-3">04 / Official Storefront</div>
+        <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">PRE-ORDER EDITIONS</h2>
+        <p class="text-sm sm:text-base text-ash max-w-xl mx-auto mt-3">
+          Reserve your digital copy ahead of the February 14, 2027 worldwide launch. Available for Windows PC, macOS, PlayStation, and Xbox.
+        </p>
+      </div>
+
+      <!-- Two Crisp Side-by-Side Edition Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16 reveal">
+        <!-- NORMAL EDITION — $7.29 -->
+        <div class="editorial-card p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[11px] tracking-[0.22em] text-ash uppercase">Standard Digital Release</div>
+            <h3 class="font-cinzel font-bold text-3xl text-ivory mt-2">Normal Edition</h3>
+            <div class="mt-5 mb-7 flex items-baseline gap-2.5">
+              <span class="font-syne font-extrabold text-5xl text-ivory">$7.29</span>
+              <span class="font-mono text-xs text-ash uppercase">USD</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-ash mb-10">
+              <li class="flex items-start gap-3"><span class="text-ivory font-bold">✓</span> <span class="text-ivory/90">Full AAA Base Game (All 6 Story Chapters)</span></li>
+              <li class="flex items-start gap-3"><span class="text-ivory font-bold">✓</span> <span class="text-ivory/90">Free Launch Updates & Seasonal Patches</span></li>
+              <li class="flex items-start gap-3"><span class="text-ivory font-bold">✓</span> <span class="text-ivory/90">PC / Mac / Cloud Save Support</span></li>
+              <li class="flex items-start gap-3"><span class="text-ivory font-bold">✓</span> <span class="text-ivory/90">Archaeological Field Journal & Photo Mode</span></li>
+            </ul>
+          </div>
+          <button type="button" data-edition="Normal Edition" data-price="$7.29"
+            class="preorder-btn w-full py-4 border border-ivory bg-ivory text-obsidian hover:bg-gold hover:border-gold transition-colors font-mono text-xs font-bold tracking-[0.2em] uppercase">
+            PRE-ORDER NORMAL ($7.29)
+          </button>
+        </div>
+
+        <!-- PREMIUM EDITION — $12.99 -->
+        <div class="editorial-card p-8 sm:p-10 flex flex-col justify-between border-gold/60 relative bg-gradient-to-b from-gold/[0.07] to-charcoal">
+          <div class="absolute top-6 right-6 px-3 py-1 bg-gold text-obsidian font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
+            MOST POPULAR • BEST VALUE
+          </div>
+          <div>
+            <div class="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">Collector's Digital Edition</div>
+            <h3 class="font-cinzel font-bold text-3xl gold-gradient-text mt-2">Premium Edition</h3>
+            <div class="mt-5 mb-7 flex items-baseline gap-2.5">
+              <span class="font-syne font-extrabold text-5xl text-ivory">$12.99</span>
+              <span class="font-mono text-xs text-gold uppercase">USD</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-ivory/90 mb-10">
+              <li class="flex items-start gap-3"><span class="text-gold font-bold">✓</span> <strong>Everything in Normal Edition</strong></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold">✓</span> 72-Hour Early Access (Play Feb 11, 2027)</li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold">✓</span> Exclusive Obsidian Half Moon Relic Skin</li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold">✓</span> Digital Artbook & Original Orchestral Soundtrack</li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold">✓</span> Bonus Epilogue Quest & Founder's Profile Crest</li>
+            </ul>
+          </div>
+          <button type="button" data-edition="Premium Edition" data-price="$12.99"
+            class="preorder-btn w-full py-4 bg-gold text-obsidian hover:bg-goldLight transition-colors font-mono text-xs font-bold tracking-[0.2em] uppercase">
+            PRE-ORDER PREMIUM ($12.99)
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Feature Comparison Table -->
+      <div class="max-w-5xl mx-auto editorial-card overflow-hidden reveal">
+        <div class="px-6 py-4 border-b border-white/[0.08] font-mono text-xs tracking-[0.2em] text-ivory uppercase">
+          Edition Comparison
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.08] font-mono text-[11px] text-ash uppercase">
+                <th class="py-4 px-6">Feature</th>
+                <th class="py-4 px-6 text-center">Normal ($7.29)</th>
+                <th class="py-4 px-6 text-center text-gold">Premium ($12.99)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] text-ivory/85">
+              <tr><td class="py-3.5 px-6">Full AAA Base Game & All 6 Story Chapters</td><td class="py-3.5 px-6 text-center">✓</td><td class="py-3.5 px-6 text-center text-gold">✓</td></tr>
+              <tr><td class="py-3.5 px-6">Free Launch Updates & PC / Mac / Cloud Support</td><td class="py-3.5 px-6 text-center">✓</td><td class="py-3.5 px-6 text-center text-gold">✓</td></tr>
+              <tr><td class="py-3.5 px-6">72-Hour Early Access (Feb 11, 2027)</td><td class="py-3.5 px-6 text-center text-ash/40">—</td><td class="py-3.5 px-6 text-center text-gold">✓</td></tr>
+              <tr><td class="py-3.5 px-6">Exclusive Obsidian Half Moon Relic Skin</td><td class="py-3.5 px-6 text-center text-ash/40">—</td><td class="py-3.5 px-6 text-center text-gold">✓</td></tr>
+              <tr><td class="py-3.5 px-6">Digital Artbook & Original Orchestral Soundtrack</td><td class="py-3.5 px-6 text-center text-ash/40">—</td><td class="py-3.5 px-6 text-center text-gold">✓</td></tr>
+              <tr><td class="py-3.5 px-6">Bonus Epilogue Quest & Founder's Profile Crest</td><td class="py-3.5 px-6 text-center text-ash/40">—</td><td class="py-3.5 px-6 text-center text-gold">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE STUDIO — 10 DEVELOPERS (CODEWELL STUDIOS) ==================== -->
+  <section id="studio" class="py-24 sm:py-32 border-t border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="font-mono text-[11px] tracking-[0.26em] text-gold uppercase mb-3">05 / Codewell Studios</div>
+          <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-ivory tracking-tight">THE 10-DEVELOPER TEAM</h2>
+        </div>
+        <p class="text-sm sm:text-base text-ash max-w-md leading-relaxed">
+          Built by a focused 10-developer roster at Codewell Studios dedicated to bringing Indian mythic heritage to AAA gaming.
+        </p>
+      </div>
+
+      <!-- 3 Named Developers + 4th Card (+7 Core Developers) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        <!-- 1. Ansh Kumar Rai -->
+        <div class="editorial-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 border border-gold/50 bg-obsidian flex items-center justify-center font-cinzel font-bold text-xl text-gold mb-6">AK</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">Ansh Kumar Rai</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-gold uppercase mt-1.5">Game Director & Lead Developer</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">Directing the creative vision, core narrative architecture, and AAA gameplay systems of Lost Half Moon of Shiv.</p>
+        </div>
+
+        <!-- 2. Abhinav Sharma -->
+        <div class="editorial-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 border border-silver/40 bg-obsidian flex items-center justify-center font-cinzel font-bold text-xl text-silver mb-6">AS</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">Abhinav Sharma</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-silver uppercase mt-1.5">Co-Lead & Systems Architect</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">Leading engine optimization, real-time lighting pipelines, and cross-platform performance engineering.</p>
+        </div>
+
+        <!-- 3. Harshit Shukla -->
+        <div class="editorial-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 border border-white/25 bg-obsidian flex items-center justify-center font-cinzel font-bold text-xl text-ivory mb-6">HS</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">Harshit Shukla</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-ivory/80 uppercase mt-1.5">Lead Designer & World Director</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">Crafting the six sacred chapters, astronomical puzzle mechanics, and environmental storytelling.</p>
+        </div>
+
+        <!-- 4. +7 Core Developers -->
+        <div class="editorial-card p-7 flex flex-col justify-between border-dashed border-white/20 bg-obsidian/60">
+          <div>
+            <div class="w-14 h-14 border border-white/15 bg-charcoal flex items-center justify-center font-mono font-bold text-xl text-gold mb-6">+7</div>
+            <h3 class="font-cinzel font-bold text-xl text-ivory">+7 Core Developers</h3>
+            <div class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase mt-1.5">Code Verse Studios Roster</div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed mt-5">7 specialized engineers, 3D environment artists, orchestral audio designers, and QA specialists completing our 10-developer studio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SYSTEM REQUIREMENTS & TEEN (13+) RATING ==================== -->
+  <section class="py-24 bg-charcoal/40 border-t border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 reveal">
+      <!-- Minimum & Recommended Specs -->
+      <div class="lg:col-span-8">
+        <div class="font-mono text-[11px] tracking-[0.26em] text-gold uppercase mb-3">Technical Specifications</div>
+        <h2 class="font-syne font-extrabold text-3xl text-ivory mb-8">PC SYSTEM REQUIREMENTS</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="editorial-card p-6 space-y-3 text-sm">
+            <div class="font-mono text-xs tracking-[0.2em] text-silver uppercase pb-3 border-b border-white/[0.08]">Minimum (1080p)</div>
+            <div class="flex justify-between gap-4"><span class="text-ash">OS</span><span class="text-ivory text-right">Windows 10 64-bit / macOS 13+</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">CPU</span><span class="text-ivory text-right">Intel i5-10400 / Ryzen 5 3600</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">RAM</span><span class="text-ivory text-right">12 GB RAM</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">GPU</span><span class="text-ivory text-right">GTX 1660 Super / RX 5600 XT</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">Storage</span><span class="text-ivory text-right">45 GB SSD</span></div>
+          </div>
+          <div class="editorial-card p-6 space-y-3 text-sm border-gold/30">
+            <div class="font-mono text-xs tracking-[0.2em] text-gold uppercase pb-3 border-b border-white/[0.08]">Recommended (1440p / 4K)</div>
+            <div class="flex justify-between gap-4"><span class="text-ash">OS</span><span class="text-ivory text-right">Windows 11 64-bit / macOS 14+</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">CPU</span><span class="text-ivory text-right">Intel i7-12700K / Ryzen 7 5800X</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">RAM</span><span class="text-ivory text-right">16 GB RAM</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">GPU</span><span class="text-ivory text-right">RTX 3070 / RX 6800 XT</span></div>
+            <div class="flex justify-between gap-4"><span class="text-ash">Storage</span><span class="text-ivory text-right">45 GB NVMe SSD</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEEN (13+) Rating Block -->
+      <div class="lg:col-span-4 flex flex-col justify-end">
+        <div class="editorial-card p-7 h-full flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[10px] tracking-[0.24em] text-gold uppercase mb-4">Age Classification</div>
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-16 h-20 bg-ivory text-obsidian flex flex-col items-center justify-center leading-none shrink-0 border-2 border-ivory">
+                <span class="font-cinzel font-black text-4xl">T</span>
+                <span class="font-mono text-[10px] font-bold tracking-tight mt-0.5">TEEN 13+</span>
+              </div>
+              <div class="text-xs text-ash leading-relaxed space-y-1">
+                <div class="text-ivory font-semibold text-sm">Built for Teen Players</div>
+                <div>• Action-Adventure</div>
+                <div>• Mythic Mystery</div>
+                <div>• Mild Fantasy Combat</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-ash leading-relaxed border-t border-white/[0.08] pt-4">
+            Designed specifically for teen audiences (13+), balancing thrilling archaeological exploration, puzzle-solving, and stylized mythic action without excessive violence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROPER ROCKSTAR-STYLE MATTE BLACK FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-white/[0.08] pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
+        <!-- Brand & Official Emblem -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <svg class="w-10 h-10 rounded-full border border-gold/35" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="60" fill="#100F12"/>
+              <circle cx="60" cy="48" r="32" fill="#E2A43B" fill-opacity="0.24"/>
+              <path d="M38 24 C27 36, 29 58, 45 67 C61 76, 82 70, 89 53 C94 41, 89 27, 79 20 C87 30, 87 46, 77 56 C67 66, 51 66, 42 56 C33 46, 33 33, 38 24 Z" fill="#FFFFFF"/>
+              <path d="M29 120 L38 92 C39 85, 40 74, 42 63 C43 59, 46 59, 46 64 L46 73 C49 75, 53 75, 55 72 L57 62 C58 58, 62 59, 61 63 L60 72 L65 60 C66 57, 70 58, 69 62 L66 73 L74 62 C76 59, 80 61, 78 65 L69 78 L81 67 C83 65, 86 68, 83 71 L66 88 C60 94, 53 96, 49 101 L43 120 Z" fill="#C9C0B6"/>
+              <path d="M35 94 Q44 98 52 96" stroke="#3B2514" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M34 99 Q43 103 51 101" stroke="#4F311B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M33 104 Q42 108 50 106" stroke="#2D1B0E" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="font-cinzel font-bold text-base tracking-[0.14em] text-ivory">LOST HALF MOON OF SHIV</div>
+              <div class="font-mono text-[10px] tracking-[0.24em] text-gold uppercase">CODE VERSE STUDIOS</div>
+            </div>
+          </div>
+          <p class="text-xs text-ash max-w-sm leading-relaxed">
+            Releasing February 14, 2027. An original AAA action-adventure crafted by Code Verse Studios.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="md:col-span-4 space-y-5">
+          <div class="flex flex-wrap gap-x-6 gap-y-2.5 font-mono text-[11px] tracking-[0.18em] text-ash uppercase">
+            <a href="#overview" class="hover:text-ivory transition">Overview</a>
+            <a href="#world" class="hover:text-ivory transition">World</a>
+            <a href="#relic" class="hover:text-ivory transition">Relic</a>
+            <a href="#characters" class="hover:text-ivory transition">Characters</a>
+            <a href="#editions" class="hover:text-ivory transition">Editions</a>
+            <a href="#studio" class="hover:text-ivory transition">Studio</a>
+          </div>
+
+          <!-- Official Channels / Contact -->
+          <div class="pt-4 border-t border-white/[0.08] space-y-2.5">
+            <div class="font-mono text-[10px] tracking-[0.22em] text-gold uppercase">Official Channels &amp; Contact</div>
+            <div class="flex flex-col gap-2 text-xs font-mono">
+              <a href="https://anshkumarrai.github.io/code-verse/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-ash hover:text-ivory transition">
+                <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                </svg>
+                <span>Official Studio Website ↗</span>
+              </a>
+              <a href="https://www.instagram.com/ansh_kumarrai/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-ash hover:text-ivory transition">
+                <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>@ansh_kumarrai ↗</span>
+              </a>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <a href="mailto:codeverse.org@gmail.com" class="inline-flex items-center gap-2 text-ash hover:text-ivory transition">
+                  <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/>
+                  </svg>
+                  <span>codeverse.org@gmail.com</span>
+                </a>
+                <button type="button" class="copy-email-btn px-2 py-0.5 border border-white/15 bg-charcoal hover:border-gold hover:text-gold text-ivory text-[9px] tracking-widest uppercase transition">
+                  COPY
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Requested Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ash">
+        <div>@2026 and 2027 Code Verse Studios license all rights reserved</div>
+        <div class="text-[11px] text-ash/70 uppercase tracking-widest">RELEASING FEB 14, 2027</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CHAPTER DOSSIER MODAL ==================== -->
+  <div id="chapter-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="editorial-card max-w-xl w-full p-7 sm:p-8 relative">
+      <button id="close-chapter-modal" type="button" class="absolute top-5 right-5 text-ash hover:text-ivory font-mono text-sm">✕</button>
+      <div id="cm-num" class="font-mono text-[11px] tracking-[0.24em] text-gold uppercase">CHAPTER 01</div>
+      <h3 id="cm-title" class="font-cinzel font-bold text-3xl text-ivory mt-1">Somnath Ruins</h3>
+      <div id="cm-coords" class="font-mono text-[11px] text-silver mt-1 mb-5">20.8880° N, 70.4012° E</div>
+      <p id="cm-desc" class="text-sm text-ash leading-relaxed mb-6"></p>
+      <div id="cm-tags" class="flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== OFFICIAL TRAILER MODAL (ANIMATED SCENES + WEB AUDIO) ==================== -->
+  <div id="trailer-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="editorial-card max-w-4xl w-full overflow-hidden relative">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-obsidian">
+        <span class="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">OFFICIAL REVEAL TRAILER — FEB 14, 2027</span>
+        <div class="flex items-center gap-3">
+          <button id="trailer-audio-btn" type="button" class="px-3 py-1 border border-white/15 font-mono text-[10px] tracking-widest text-ivory uppercase hover:border-gold">
+            SOUND: OFF
+          </button>
+          <button id="close-trailer-btn" type="button" class="text-ash hover:text-ivory font-mono text-sm px-2">✕</button>
+        </div>
+      </div>
+      <div class="relative aspect-video bg-obsidian flex items-center justify-center overflow-hidden">
+        <canvas id="trailer-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        <div class="relative z-10 text-center px-6 flex flex-col items-center">
+          <svg class="w-16 h-16 rounded-full border border-gold/40 mb-4 moon-emblem-aura" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="60" fill="#100F12"/>
+            <circle cx="60" cy="48" r="34" fill="#E2A43B" fill-opacity="0.32"/>
+            <path d="M38 24 C27 36, 29 58, 45 67 C61 76, 82 70, 89 53 C94 41, 89 27, 79 20 C87 30, 87 46, 77 56 C67 66, 51 66, 42 56 C33 46, 33 33, 38 24 Z" fill="#FFFFFF"/>
+            <path d="M29 120 L38 92 C39 85, 40 74, 42 63 C43 59, 46 59, 46 64 L46 73 C49 75, 53 75, 55 72 L57 62 C58 58, 62 59, 61 63 L60 72 L65 60 C66 57, 70 58, 69 62 L66 73 L74 62 C76 59, 80 61, 78 65 L69 78 L81 67 C83 65, 86 68, 83 71 L66 88 C60 94, 53 96, 49 101 L43 120 Z" fill="#D4CBC1"/>
+            <path d="M35 94 Q44 98 52 96" stroke="#3B2514" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M34 99 Q43 103 51 101" stroke="#4F311B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div id="trailer-caption" class="font-cinzel font-bold text-2xl sm:text-4xl gold-gradient-text tracking-[0.12em] transition-opacity duration-700">
+            CODE VERSE STUDIOS PRESENTS
+          </div>
+          <div id="trailer-sub" class="font-mono text-xs tracking-[0.28em] text-silver uppercase mt-3">
+            A MYTH BURIED FOR A THOUSAND YEARS
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRE-ORDER / RESERVE MODAL ==================== -->
+  <div id="preorder-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="editorial-card max-w-lg w-full p-7 sm:p-8 relative">
+      <button id="close-preorder-btn" type="button" class="absolute top-5 right-5 text-ash hover:text-ivory font-mono text-sm">✕</button>
+
+      <!-- Step 1: Configure Pre-Order -->
+      <div id="po-step-1">
+        <div class="font-mono text-[10px] tracking-[0.24em] text-gold uppercase">Code Verse Official Store</div>
+        <h3 class="font-cinzel font-bold text-2xl text-ivory mt-1">Reserve Your Edition</h3>
+
+        <!-- Edition Switcher -->
+        <div class="mt-5">
+          <label class="block font-mono text-[10px] tracking-[0.2em] text-ash uppercase mb-2">Edition</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-ed="Normal Edition" data-pr="$7.29" class="po-ed-btn p-3 border border-white/15 text-left font-mono text-xs">
+              <div class="text-ivory font-bold">Normal</div>
+              <div class="text-ash mt-0.5">$7.29</div>
+            </button>
+            <button type="button" data-ed="Premium Edition" data-pr="$12.99" class="po-ed-btn p-3 border border-gold bg-gold/10 text-left font-mono text-xs">
+              <div class="text-gold font-bold">Premium</div>
+              <div class="text-ivory mt-0.5">$12.99</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform Selector -->
+        <div class="mt-5">
+          <label class="block font-mono text-[10px] tracking-[0.2em] text-ash uppercase mb-2">Platform</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-plat="Windows PC" class="po-plat-btn py-2.5 px-3 border border-gold bg-gold/10 text-ivory font-mono text-xs">Windows PC</button>
+            <button type="button" data-plat="macOS" class="po-plat-btn py-2.5 px-3 border border-white/15 text-ash hover:text-ivory font-mono text-xs">macOS</button>
+            <button type="button" data-plat="PlayStation" class="po-plat-btn py-2.5 px-3 border border-white/15 text-ash hover:text-ivory font-mono text-xs">PlayStation</button>
+            <button type="button" data-plat="Xbox" class="po-plat-btn py-2.5 px-3 border border-white/15 text-ash hover:text-ivory font-mono text-xs">Xbox</button>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="mt-6 p-4 bg-obsidian border border-white/[0.08] space-y-2 text-xs font-mono">
+          <div class="flex justify-between text-ash"><span>EDITION</span><span id="po-sum-ed" class="text-ivory">Premium Edition</span></div>
+          <div class="flex justify-between text-ash"><span>PLATFORM</span><span id="po-sum-plat" class="text-ivory">Windows PC</span></div>
+          <div class="flex justify-between text-ash"><span>RELEASE</span><span class="text-silver">FEB 14, 2027</span></div>
+          <div class="flex justify-between pt-2 border-t border-white/[0.08] text-sm font-bold">
+            <span class="text-ivory">TOTAL</span><span id="po-sum-total" class="text-gold">$12.99</span>
+          </div>
+        </div>
+
+        <button id="po-confirm-btn" type="button"
+          class="mt-6 w-full py-4 bg-gold text-obsidian hover:bg-goldLight transition font-mono text-xs font-bold tracking-[0.2em] uppercase">
+          CONFIRM RESERVATION
+        </button>
+      </div>
+
+      <!-- Step 2: Confirmation + Pre-Order Key -->
+      <div id="po-step-2" class="hidden text-center py-3">
+        <div class="font-mono text-[11px] tracking-[0.24em] text-gold uppercase">✓ Reservation Confirmed</div>
+        <h3 class="font-cinzel font-bold text-2xl text-ivory mt-2">You're Ready for Launch</h3>
+        <p class="text-xs text-ash mt-2 mb-6">Your unique Code Verse Studios pre-order key for <span id="po-done-info" class="text-ivory"></span>:</p>
+
+        <div class="p-4 bg-obsidian border border-gold/40 font-mono text-sm tracking-[0.18em] text-gold mb-4" id="po-key-display">
+          CV-SHIV-2027-XXXX
+        </div>
+
+        <div class="flex gap-3">
+          <button id="po-copy-key" type="button" class="flex-1 py-3 bg-ivory text-obsidian font-mono text-xs font-bold tracking-widest uppercase hover:bg-gold transition">
+            COPY KEY
+          </button>
+          <button id="po-close-done" type="button" class="flex-1 py-3 border border-white/20 text-ivory font-mono text-xs tracking-widest uppercase hover:border-ivory transition">
+            DONE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 bg-charcoal border border-gold/60 text-ivory font-mono text-xs tracking-wider shadow-2xl"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- TOAST & CLIPBOARD ---------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+      }
+
+      function copyText(str, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg || 'Copied to clipboard.');
+        } catch (e) {
+          showToast('Copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ---------- NAVBAR SCROLL & MOBILE MENU ---------- */
+      const nav = document.getElementById('main-nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) nav.classList.add('nav-scrolled');
+        else nav.classList.remove('nav-scrolled');
+      });
+
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      mBtn.addEventListener('click', () => mMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => mMenu.classList.add('hidden')));
+
+      /* ---------- INTERSECTION OBSERVER SCROLL REVEAL ---------- */
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      /* ---------- LIVE COUNTDOWN TO FEBRUARY 14, 2027 (00:00:00) ---------- */
+      const releaseTarget = new Date('2027-02-14T00:00:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function tickCountdown() {
+        const diff = Math.max(0, releaseTarget - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        cdDays.textContent = String(d).padStart(3, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent = String(m).padStart(2, '0');
+        cdSecs.textContent = String(s).padStart(2, '0');
+      }
+      setInterval(tickCountdown, 1000);
+      tickCountdown();
+
+      /* ---------- HERO ATMOSPHERIC ECLIPSE NIGHTSCAPE CANVAS WITH PARALLAX ---------- */
+      const heroCanvas = document.getElementById('hero-canvas');
+      const hCtx = heroCanvas.getContext('2d');
+      let embers = [];
+      let mouseX = 0, mouseY = 0;
+
+      window.addEventListener('mousemove', e => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 18;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 12;
+      });
+
+      function resizeHeroCanvas() {
+        heroCanvas.width = heroCanvas.parentElement.clientWidth;
+        heroCanvas.height = heroCanvas.parentElement.clientHeight;
+        embers = Array.from({ length: 75 }, (_, i) => ({
+          x: Math.random() * heroCanvas.width,
+          y: Math.random() * heroCanvas.height,
+          r: Math.random() * 1.6 + 0.4,
+          vy: -(Math.random() * 0.35 + 0.08),
+          vx: (Math.random() - 0.5) * 0.15,
+          gold: i % 3 === 0,
+          alpha: Math.random() * 0.65 + 0.15
+        }));
+      }
+
+      function renderHeroCanvas() {
+        const w = heroCanvas.width, h = heroCanvas.height;
+        hCtx.clearRect(0, 0, w, h);
+
+        // Deep Obsidian Sky Gradient
+        const sky = hCtx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#07080D');
+        sky.addColorStop(0.6, '#0E1018');
+        sky.addColorStop(1, '#060608');
+        hCtx.fillStyle = sky;
+        hCtx.fillRect(0, 0, w, h);
+
+        // Eclipsed Half Moon in Upper Right with Volumetric Halo
+        const mx = w * 0.76 - mouseX * 0.6;
+        const my = h * 0.32 - mouseY * 0.6;
+        const halo = hCtx.createRadialGradient(mx, my, 12, mx, my, 240);
+        halo.addColorStop(0, 'rgba(226, 164, 59, 0.24)');
+        halo.addColorStop(0.4, 'rgba(184, 198, 219, 0.09)');
+        halo.addColorStop(1, 'rgba(6, 6, 8, 0)');
+        hCtx.fillStyle = halo;
+        hCtx.beginPath();
+        hCtx.arc(mx, my, 240, 0, Math.PI * 2);
+        hCtx.fill();
+
+        // Crisp Crescent Silhouette
+        hCtx.save();
+        hCtx.beginPath();
+        hCtx.arc(mx, my, 52, 0, Math.PI * 2);
+        hCtx.fillStyle = '#E2A43B';
+        hCtx.fill();
+        hCtx.beginPath();
+        hCtx.arc(mx + 18, my - 10, 48, 0, Math.PI * 2);
+        hCtx.fillStyle = '#0B0C12';
+        hCtx.fill();
+        hCtx.restore();
+
+        // Layered Misty Himalayan Silhouettes
+        hCtx.fillStyle = '#0D0E14';
+        hCtx.beginPath();
+        hCtx.moveTo(0, h);
+        hCtx.lineTo(0, h * 0.72 + mouseY * 0.2);
+        hCtx.lineTo(w * 0.22, h * 0.56 + mouseY * 0.2);
+        hCtx.lineTo(w * 0.45, h * 0.68 + mouseY * 0.2);
+        hCtx.lineTo(w * 0.72, h * 0.48 + mouseY * 0.2);
+        hCtx.lineTo(w, h * 0.64 + mouseY * 0.2);
+        hCtx.lineTo(w, h);
+        hCtx.closePath();
+        hCtx.fill();
+
+        hCtx.fillStyle = '#060608';
+        hCtx.beginPath();
+        hCtx.moveTo(0, h);
+        hCtx.lineTo(0, h * 0.84 + mouseY * 0.4);
+        hCtx.lineTo(w * 0.32, h * 0.74 + mouseY * 0.4);
+        hCtx.lineTo(w * 0.62, h * 0.82 + mouseY * 0.4);
+        hCtx.lineTo(w * 0.88, h * 0.68 + mouseY * 0.4);
+        hCtx.lineTo(w, h * 0.78 + mouseY * 0.4);
+        hCtx.lineTo(w, h);
+        hCtx.closePath();
+        hCtx.fill();
+
+        // Drifting Ember Sparks & Mist Particles
+        embers.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          hCtx.fillStyle = p.gold ? '#E2A43B' : '#B8C6DB';
+          hCtx.globalAlpha = p.alpha;
+          hCtx.fill();
+        });
+        hCtx.globalAlpha = 1;
+        requestAnimationFrame(renderHeroCanvas);
+      }
+
+      window.addEventListener('resize', resizeHeroCanvas);
+
+      /* ---------- 6 CHAPTERS EDITORIAL GRID & DOSSIER MODAL ---------- */
+      const chapters = [
+        { num: '01', name: 'Somnath Ruins', span: 'md:col-span-7', coords: '20.8880° N, 70.4012° E', bg: 'from-[#1B1712] via-[#111115] to-[#060608]', desc: 'Tide-swept sandstone vaults along the Arabian Sea where Arjun uncovers the first lunar cipher beneath sunken temple pillars.', tags: ['Coastal Stealth', 'Tidal Puzzles', 'Relic Cipher I'] },
+        { num: '02', name: 'Ujjain Observatory', span: 'md:col-span-5', coords: '23.1765° N, 75.7885° E', bg: 'from-[#18161C] via-[#111115] to-[#060608]', desc: 'Align colossal zero-meridian sundials under eclipse light while outmaneuvering Vikram Rathore’s reconnaissance team.', tags: ['Astronomical Align', 'Rooftop Traversal'] },
+        { num: '03', name: 'Omkareshwar Sanctum', span: 'md:col-span-5', coords: '22.2455° N, 76.1510° E', bg: 'from-[#12181A] via-[#111115] to-[#060608]', desc: 'Subterranean Narmada river caverns concealing hydro-mechanical locks and mirrored moonbeam chambers.', tags: ['Hydro-Locks', 'Mirror Mechanics'] },
+        { num: '04', name: 'Kedarnath Peaks', span: 'md:col-span-7', coords: '30.7346° N, 79.0669° E', bg: 'from-[#141920] via-[#111115] to-[#060608]', desc: 'Scale sheer Himalayan glaciers in whiteout storms to claim the ancient Trishul Seal from a cliffside monastery.', tags: ['Ice Climbing', 'Blizzard Survival', 'Trishul Seal'] },
+        { num: '05', name: 'The Veiled Valley', span: 'md:col-span-6', coords: '30.9210° N, 80.4420° E', bg: 'from-[#1A1513] via-[#111115] to-[#060608]', desc: 'A hidden high-altitude valley shrouded in perpetual mist where ancient guardians test the worthiness of the seeker.', tags: ['Mythic Trials', 'Ancient Guardians'] },
+        { num: '06', name: 'Mount Kailash', span: 'md:col-span-6', coords: '31.0675° N, 81.3119° E', bg: 'from-[#1A1822] via-[#111115] to-[#060608]', desc: 'At the roof of the world, confront Rathore beneath a total lunar eclipse to awaken the Lost Half Moon of Shiv.', tags: ['Grand Finale', 'Eclipse Confrontation'] }
+      ];
+
+      const chGrid = document.getElementById('chapters-grid');
+      const chModal = document.getElementById('chapter-modal');
+
+      chapters.forEach(ch => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `${ch.span} chapter-card editorial-card text-left relative h-72 sm:h-80 overflow-hidden p-7 flex flex-col justify-between group`;
+        card.innerHTML = `
+          <div class="chapter-art absolute inset-0 bg-gradient-to-br ${ch.bg}">
+            <svg class="absolute right-4 bottom-4 w-48 h-48 opacity-10 group-hover:opacity-20 transition-opacity" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="52" stroke="#E2A43B" stroke-width="1"/>
+              <path d="M20 95 L55 38 L85 78 L105 52 L115 95 Z" fill="#F5F2EB"/>
+            </svg>
+          </div>
+          <div class="relative z-10 flex items-center justify-between w-full">
+            <span class="font-mono text-[10px] tracking-[0.24em] text-gold uppercase">CHAPTER ${ch.num}</span>
+            <span class="font-mono text-[10px] text-ash">${ch.coords}</span>
+          </div>
+          <div class="relative z-10">
+            <h3 class="font-cinzel font-bold text-2xl sm:text-3xl text-ivory group-hover:text-gold transition-colors">${ch.name}</h3>
+            <div class="font-mono text-[10px] tracking-[0.2em] text-silver uppercase mt-2">OPEN DOSSIER →</div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('cm-num').textContent = `CHAPTER ${ch.num}`;
+          document.getElementById('cm-title').textContent = ch.name;
+          document.getElementById('cm-coords').textContent = ch.coords;
+          document.getElementById('cm-desc').textContent = ch.desc;
+          document.getElementById('cm-tags').innerHTML = ch.tags.map(t =>
+            `<span class="px-3 py-1 bg-obsidian border border-white/10 font-mono text-[10px] text-gold uppercase tracking-wider">${t}</span>`
+          ).join('');
+          chModal.classList.remove('hidden');
+        });
+        chGrid.appendChild(card);
+      });
+      document.getElementById('close-chapter-modal').addEventListener('click', () => chModal.classList.add('hidden'));
+
+      /* ---------- REDESIGNED 3D HALF MOON OF SHIV ARTIFACT (THREE.JS) ---------- */
+      function init3DArtifact() {
+        const mount = document.getElementById('artifact-3d-mount');
+        if (typeof THREE === 'undefined') return;
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, mount.clientWidth / mount.clientHeight, 0.1, 100);
+          camera.position.z = 5.2;
+
+          const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          renderer.setSize(mount.clientWidth, mount.clientHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          mount.appendChild(renderer.domElement);
+
+          const group = new THREE.Group();
+
+          // Dark Obsidian Crescent Blade with Gold Bevel Edge
+          const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x16161c, metalness: 0.92, roughness: 0.18 });
+          const goldMat = new THREE.MeshStandardMaterial({ color: 0xe2a43b, metalness: 0.95, roughness: 0.16, emissive: 0x3b2404, emissiveIntensity: 0.35 });
+          const runeMat = new THREE.MeshStandardMaterial({ color: 0xb8c6db, emissive: 0xb8c6db, emissiveIntensity: 0.8 });
+
+          const blade = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.22, 24, 64, Math.PI * 1.22), obsidianMat);
+          blade.rotation.z = Math.PI * 0.38;
+
+          const goldTrim = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.055, 16, 64, Math.PI * 1.24), goldMat);
+          goldTrim.rotation.z = Math.PI * 0.37;
+          goldTrim.position.z = 0.19;
+
+          // Minimalist Geometric Trishul Spire in Center
+          const spire = new THREE.Mesh(new THREE.ConeGeometry(0.11, 1.35, 4), goldMat);
+          spire.position.set(0.35, 0.1, 0);
+
+          // Concentric Floating Astronomical Rings
+          const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.025, 16, 90), goldMat);
+          const innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.018, 16, 90), runeMat);
+          innerRing.rotation.x = Math.PI / 2.8;
+
+          group.add(blade, goldTrim, spire, outerRing, innerRing);
+          scene.add(group);
+
+          const amb = new THREE.AmbientLight(0xffffff, 0.55);
+          const keyLight = new THREE.DirectionalLight(0xe2a43b, 2.2);
+          keyLight.position.set(4, 4, 5);
+          const rimLight = new THREE.DirectionalLight(0xb8c6db, 1.4);
+          rimLight.position.set(-4, -3, 3);
+          scene.add(amb, keyLight, rimLight);
+
+          // Lighting Presets
+          document.querySelectorAll('.light-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('.light-btn').forEach(b => {
+                b.className = 'light-btn px-4 py-2.5 border border-white/10 bg-charcoal text-ash hover:text-ivory font-mono text-[11px] tracking-widest uppercase transition';
+              });
+              btn.className = 'light-btn px-4 py-2.5 border border-gold bg-gold/15 text-ivory font-mono text-[11px] tracking-widest uppercase transition';
+
+              const mode = btn.dataset.light;
+              if (mode === 'eclipse') { keyLight.color.setHex(0xe2a43b); rimLight.color.setHex(0xb8c6db); keyLight.intensity = 2.2; }
+              if (mode === 'fire') { keyLight.color.setHex(0xff6b2b); rimLight.color.setHex(0xe2a43b); keyLight.intensity = 2.8; }
+              if (mode === 'moonlight') { keyLight.color.setHex(0xb8c6db); rimLight.color.setHex(0x60a5fa); keyLight.intensity = 2.0; }
+            });
+          });
+
+          // Zoom Controls
+          document.getElementById('zoom-in-btn').addEventListener('click', () => { camera.position.z = Math.max(3.2, camera.position.z - 0.5); });
+          document.getElementById('zoom-out-btn').addEventListener('click', () => { camera.position.z = Math.min(7.5, camera.position.z + 0.5); });
+
+          // Drag Orbit
+          let drag = false, prev = { x: 0, y: 0 };
+          const dom = renderer.domElement;
+          dom.addEventListener('mousedown', e => { drag = true; prev = { x: e.clientX, y: e.clientY }; });
+          window.addEventListener('mouseup', () => { drag = false; });
+          window.addEventListener('mousemove', e => {
+            if (!drag) return;
+            group.rotation.y += (e.clientX - prev.x) * 0.011;
+            group.rotation.x += (e.clientY - prev.y) * 0.011;
+            prev = { x: e.clientX, y: e.clientY };
+          });
+
+          window.addEventListener('resize', () => {
+            camera.aspect = mount.clientWidth / mount.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(mount.clientWidth, mount.clientHeight);
+          });
+
+          function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (!drag) group.rotation.y += 0.006;
+            innerRing.rotation.z += 0.004;
+            renderer.render(scene, camera);
+          }
+          animate3D();
+        } catch (e) {}
+      }
+
+      /* ---------- CHARACTER SPOTLIGHT SWITCHER ---------- */
+      const chars = [
+        {
+          name: 'Arjun Mehra', mono: 'AM', role: 'ARCHAEOLOGIST & EXPLORER',
+          quote: '"History doesn’t stay buried—it waits for someone brave enough to read the stars."',
+          bio: 'A brilliant young field archaeologist driven to finish his grandfather’s expedition. Agile, resourceful, and fluent in ancient Sanskrit astronomy.',
+          stats: [['Stealth', 92], ['Traversal', 95], ['Lore Intel', 88]]
+        },
+        {
+          name: 'Meera Sharma', mono: 'MS', role: 'HISTORIAN & TACTICIAN',
+          quote: '"Every temple is a clockwork mechanism. Align the sky, and the stone will open."',
+          bio: 'Lead cryptographer and tactical strategist guiding Arjun through encrypted comms, decoding astronomical star-maps in real time.',
+          stats: [['Strategy', 96], ['Decryption', 98], ['Field Support', 90]]
+        },
+        {
+          name: 'Vikram Rathore', mono: 'VR', role: 'RIVAL HUNTER',
+          quote: '"Myth belongs to whoever commands it first. And I never arrive second."',
+          bio: 'Commander of a ruthless private relic syndicate racing Arjun to Mount Kailash to weaponize the Half Moon of Shiv.',
+          stats: [['Combat', 95], ['Resources', 94], ['Ruthlessness', 99]]
+        }
+      ];
+
+      const charTabs = document.getElementById('char-tabs');
+      function selectChar(idx) {
+        const c = chars[idx];
+        document.getElementById('char-role').textContent = c.role;
+        document.getElementById('char-name').textContent = c.name;
+        document.getElementById('char-monogram').textContent = c.mono;
+        document.getElementById('char-quote').textContent = c.quote;
+        document.getElementById('char-bio').textContent = c.bio;
+        document.getElementById('char-stats').innerHTML = c.stats.map(([label, val]) => `
+          <div>
+            <div class="flex justify-between font-mono text-[10px] tracking-widest uppercase mb-1.5">
+              <span class="text-ash">${label}</span><span class="text-gold">${val}</span>
+            </div>
+            <div class="h-1 bg-obsidian overflow-hidden"><div class="h-full bg-gold" style="width:${val}%"></div></div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.char-btn').forEach((b, i) => {
+          b.className = i === idx
+            ? 'char-btn w-full p-5 text-left border border-gold bg-gold/10 transition'
+            : 'char-btn w-full p-5 text-left border border-white/[0.08] bg-charcoal hover:border-white/25 transition';
+        });
+      }
+
+      chars.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = `<div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">${c.role}</div><div class="font-cinzel font-bold text-xl text-ivory mt-1">${c.name}</div>`;
+        b.addEventListener('click', () => selectChar(i));
+        charTabs.appendChild(b);
+      });
+      selectChar(0);
+
+      /* ---------- OFFICIAL TRAILER MODAL (ANIMATED + WEB AUDIO) ---------- */
+      const tModal = document.getElementById('trailer-modal');
+      const tCaption = document.getElementById('trailer-caption');
+      const tSub = document.getElementById('trailer-sub');
+      const tAudioBtn = document.getElementById('trailer-audio-btn');
+      let tInterval = null, audioCtx = null, osc = null, audioOn = false;
+
+      const scenes = [
+        ['CODE VERSE STUDIOS PRESENTS', 'A MYTH BURIED FOR A THOUSAND YEARS'],
+        ['FROM SOMNATH TO MOUNT KAILASH', 'SIX SACRED CHAPTERS • ONE ANCIENT RELIC'],
+        ['LOST HALF MOON OF SHIV', 'RELEASING FEBRUARY 14, 2027']
+      ];
+
+      function stopAudio() {
+        if (osc) { try { osc.stop(); } catch (e) {} osc = null; }
+        audioOn = false;
+        tAudioBtn.textContent = 'SOUND: OFF';
+      }
+
+      tAudioBtn.addEventListener('click', () => {
+        if (audioOn) { stopAudio(); return; }
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 110; // Deep atmospheric drone
+          gain.gain.value = 0.06;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          audioOn = true;
+          tAudioBtn.textContent = 'SOUND: ON';
+        } catch (e) {}
+      });
+
+      document.getElementById('open-trailer-btn').addEventListener('click', () => {
+        tModal.classList.remove('hidden');
+        let sIdx = 0;
+        tCaption.textContent = scenes[0][0];
+        tSub.textContent = scenes[0][1];
+        clearInterval(tInterval);
+        tInterval = setInterval(() => {
+          sIdx = (sIdx + 1) % scenes.length;
+          tCaption.textContent = scenes[sIdx][0];
+          tSub.textContent = scenes[sIdx][1];
+        }, 2800);
+      });
+
+      document.getElementById('close-trailer-btn').addEventListener('click', () => {
+        clearInterval(tInterval);
+        stopAudio();
+        tModal.classList.add('hidden');
+      });
+
+      /* ---------- PRE-ORDER MODAL ---------- */
+      const poModal = document.getElementById('preorder-modal');
+      const poStep1 = document.getElementById('po-step-1');
+      const poStep2 = document.getElementById('po-step-2');
+      let selEd = 'Premium Edition', selPr = '$12.99', selPlat = 'Windows PC';
+
+      function syncPO() {
+        document.getElementById('po-sum-ed').textContent = selEd;
+        document.getElementById('po-sum-plat').textContent = selPlat;
+        document.getElementById('po-sum-total').textContent = selPr;
+      }
+
+      document.querySelectorAll('.preorder-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selEd = btn.dataset.edition;
+          selPr = btn.dataset.price;
+          syncPO();
+          poStep1.classList.remove('hidden');
+          poStep2.classList.add('hidden');
+          poModal.classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('.po-ed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selEd = btn.dataset.ed;
+          selPr = btn.dataset.pr;
+          document.querySelectorAll('.po-ed-btn').forEach(b => b.className = 'po-ed-btn p-3 border border-white/15 text-left font-mono text-xs');
+          btn.className = 'po-ed-btn p-3 border border-gold bg-gold/10 text-left font-mono text-xs';
+          syncPO();
+        });
+      });
+
+      document.querySelectorAll('.po-plat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selPlat = btn.dataset.plat;
+          document.querySelectorAll('.po-plat-btn').forEach(b => b.className = 'po-plat-btn py-2.5 px-3 border border-white/15 text-ash hover:text-ivory font-mono text-xs');
+          btn.className = 'po-plat-btn py-2.5 px-3 border border-gold bg-gold/10 text-ivory font-mono text-xs';
+          syncPO();
+        });
+      });
+
+      document.getElementById('po-confirm-btn').addEventListener('click', () => {
+        const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+        document.getElementById('po-done-info').textContent = `${selEd} (${selPlat})`;
+        document.getElementById('po-key-display').textContent = `CV-SHIV-2027-${rand}`;
+        poStep1.classList.add('hidden');
+        poStep2.classList.remove('hidden');
+      });
+
+      document.getElementById('po-copy-key').addEventListener('click', () => {
+        copyText(document.getElementById('po-key-display').textContent.trim(), 'Pre-order key copied!');
+      });
+
+      /* ---------- COPY OFFICIAL STUDIO EMAIL BUTTONS ---------- */
+      document.querySelectorAll('.copy-email-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText('codeverse.org@gmail.com', 'Email copied: codeverse.org@gmail.com');
+        });
+      });
+
+      function closePO() { poModal.classList.add('hidden'); }
+      document.getElementById('close-preorder-btn').addEventListener('click', closePO);
+      document.getElementById('po-close-done').addEventListener('click', closePO);
+
+      /* ---------- WINDOW ONLOAD ---------- */
+      window.onload = function () {
+        resizeHeroCanvas();
+        renderHeroCanvas();
+        init3DArtifact();
+      };
+    })();
+  </script>
+</body>
+</html>
